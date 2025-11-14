@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arequipa Medical - Inventario</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, setDoc, doc } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+    } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+
+    // Configura tu Firebase aquí (reemplaza con tu configuración real)
+    const firebaseConfig = {
+      apiKey: "TU_API_KEY",
+      authDomain: "TU_PROJECT.firebaseapp.com",
+      projectId: "TU_PROJECT_ID",
+      storageBucket: "TU_PROJECT.appspot.com",
+      messagingSenderId: "TU_SENDER_ID",
+      appId: "TU_APP_ID",
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    window.db = db;
+    window.auth = auth;
+  </script>
+</head>
+<body>
+  <div id="background-filter"></div>
+  <div id="app-container">
+    <h1>Arequipa Medical - Gestión de Inventario</h1>
+    <div id="logout-section" style="display: none; text-align: right; margin-bottom: 10px;">
+      <button onclick="logout()">Cerrar Sesión</button>
+    </div>
+    <div class="tabs">
+      <button class="tab-button active" id="login-tab" onclick="showTab(0)">Inicio de Sesión</button>
+      <button class="tab-button" id="inventory-tab" onclick="showTab(1)" style="display: none;">
+        Inventario Diario
+      </button>
+      <button class="tab-button" id="order-tab" onclick="showTab(2)" style="display: none;">
+        Pedido Hoy
+      </button>
+      <button class="tab-button" id="used-tab" onclick="showTab(3)" style="display: none;">
+        Insumos Usados
+      </button>
+    </div>
+
+    <div id="tab-0" class="tab-content active">
+      <h2>Inicio de Sesión</h2>
+      <input type="email" id="email" placeholder="Email (nombre)" autocomplete="username" />
+      <input type="password" id="password" placeholder="Contraseña (clave)" autocomplete="current-password" />
+      <button onclick="login()">Iniciar Sesión</button>
+      <button onclick="register()">Registrarse</button>
+      <p id="auth-message"></p>
+    </div>
+
+    <div id="tab-1" class="tab-content">
+      <h2>Inventario Diario</h2>
+      <div id="inventory-list"></div>
+      <button onclick="uploadInventory()">Subir Inventario</button>
+    </div>
+
+    <div id="tab-2" class="tab-content">
+      <h2>Pedido Hoy</h2>
+      <input type="text" id="order-supply" placeholder="Insumo" />
+      <input type="number" id="order-quantity" placeholder="Cantidad" />
+      <input type="date" id="order-date" />
+      <button onclick="uploadOrder()">Subir Pedido</button>
+    </div>
+
+    <div id="tab-3" class="tab-content">
+      <h2>Insumos Usados</h2>
+      <input type="text" id="used-supply" placeholder="Insumo usado" />
+      <input type="number" id="used-quantity" placeholder="Cantidad usada" />
+      <button onclick="uploadUsed()">Subir Insumos Usados</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
